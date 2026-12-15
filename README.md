@@ -36,7 +36,17 @@ Hold `⌥ Option`, press `Tab`, and a dark frosted-glass panel shows one tile pe
 - macOS 14 or later
 - Swift 6 toolchain (Xcode or just the Command Line Tools: `xcode-select --install`)
 
-## Build and install
+## Download
+
+1. Download `QuickTab-<version>.dmg` from the [latest release](https://github.com/dysonlee/QuickNote/releases/latest). It runs natively on both Apple Silicon and Intel Macs.
+2. Open the DMG and drag **QuickTab** onto **Applications**.
+3. Open QuickTab. The app is not notarised by Apple, so the first launch is blocked: go to **System Settings → Privacy & Security**, scroll down to the message about QuickTab and click **Open Anyway**. Alternatively, clear the download flag once in Terminal:
+
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/QuickTab.app
+   ```
+
+## Build and install from source
 
 ```bash
 git clone https://github.com/dysonlee/QuickNote.git QuickTab
@@ -46,7 +56,7 @@ ditto build/QuickTab.app /Applications/QuickTab.app
 open /Applications/QuickTab.app
 ```
 
-`build.sh` builds a release `QuickTab.app` in `build/` and signs it.
+`build.sh` builds a release `QuickTab.app` in `build/` and signs it; `./build.sh --universal` builds one binary for Apple Silicon and Intel. `scripts/make-dmg.sh` builds the universal app and packages it as `build/QuickTab-<version>.dmg` (version from `Resources/Info.plist`).
 
 To start it at login, add `/Applications/QuickTab.app` under **System Settings → General → Login Items**.
 
@@ -125,7 +135,7 @@ The app icon is drawn in code by [`scripts/render-icon.swift`](scripts/render-ic
 | `Sources/SwitcherCore` | Pure logic with no AppKit: window filtering, selection, panel layout, key routing |
 | `Sources/QuickTab` | The app: event tap, panel and tiles, ScreenCaptureKit thumbnails, window focusing |
 | `Tests/SwitcherCoreTests` | Swift Testing tests for `SwitcherCore` |
-| `scripts/` | App icon renderer |
+| `scripts/` | App icon renderer and DMG packaging |
 | `build.sh` | Builds and signs `build/QuickTab.app` |
 
 Run the tests with:
